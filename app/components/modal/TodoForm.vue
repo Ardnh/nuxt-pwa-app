@@ -21,7 +21,7 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui'
 import { ref, watch } from 'vue'
-import { Todo } from '../../model/todo.model'
+import type { Todo } from '../../models/todo.model'
 
 const emit = defineEmits(['submit', 'close'])
 const props = defineProps({

@@ -12,10 +12,14 @@ export default defineNuxtConfig({
     modules: ['@nuxt/ui', '@vite-pwa/nuxt'],
     css: ['~/assets/css/main.css'],
     nitro: {
-        preset: 'cloudflare-pages'
+        preset: 'cloudflare-pages',
+        cloudflarePagesRoutes: {}, 
     },
     routeRules: {
         '/**': { prerender: false }
+    },
+    $env: {
+        NITRO_CLOUDFLARE_WORKER_NAME: 'nuxt-pwa-app'
     },
     pwa: {
         registerType: 'autoUpdate',

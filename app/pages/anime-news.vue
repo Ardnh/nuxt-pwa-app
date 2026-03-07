@@ -113,7 +113,7 @@
                             />
 
                             <!-- Gradient Overlay -->
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                            <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent"></div>
 
                             <!-- Genre Badge -->
                             <div class="absolute top-3 left-2">

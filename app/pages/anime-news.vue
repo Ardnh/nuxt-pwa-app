@@ -98,9 +98,12 @@
                         description="It looks like anime you search for does not exist,"
                         class="min-h-screen"
                     />
-                    <div v-else class="flex flex-wrap gap-3 justify-between w-full min-h-screen">
-                        <div v-for="item in animeList" @click.native="getAnimeById(item.mal_id)" class="relative w-57.5 h-80 overflow-hidden rounded-xl cursor-pointer">
-            
+                    <div v-else class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 w-full min-h-screen">
+                        <div
+                            v-for="item in animeList"
+                            @click.native="getAnimeById(item.mal_id)"
+                            class="relative h-80 overflow-hidden rounded-xl cursor-pointer"
+                        >
                             <!-- Image -->
                             <img
                                 :src="item.images.webp.image_url"
@@ -108,42 +111,29 @@
                                 loading="lazy"
                                 @error="handleImageError"
                             />
-            
+
                             <!-- Gradient Overlay -->
-                            <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent"></div>
-            
-                            <div class="absolute top-3 left-1 w-full">
-                                <UBadge
-                                    color="warning"
-                                    variant="outline"
-                                    class="rounded-full"
-                                >
-                                    {{ item.genres[0]?.name ?? '-' }}
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+
+                            <!-- Genre Badge -->
+                            <div class="absolute top-3 left-2">
+                            <UBadge color="warning" variant="outline" class="rounded-full">
+                                {{ item.genres[0]?.name ?? '-' }}
+                            </UBadge>
+                            </div>
+
+                            <!-- Bottom Info -->
+                            <div class="absolute bottom-3 w-full px-3">
+                            <div class="text-white font-semibold text-sm line-clamp-2">{{ item.title }}</div>
+                            <div class="flex justify-end gap-2 mt-2">
+                                <UBadge icon="i-lucide-tv" color="warning" variant="outline" class="rounded-full">
+                                {{ item.type }}
+                                </UBadge>
+                                <UBadge icon="i-lucide-star" color="warning" variant="outline" class="rounded-full">
+                                {{ item.score }}
                                 </UBadge>
                             </div>
-            
-                            <div class="absolute bottom-3 w-full">
-                                <div class="text-white font-semibold mx-4">{{ item.title }}</div>
-                                <div class="flex justify-end me-3 gap-2 mt-2">
-                                    <UBadge
-                                        icon="i-lucide-star"
-                                        color="warning"
-                                        variant="outline"
-                                        class="rounded-full"
-                                    >
-                                        {{ item.type }}
-                                    </UBadge>
-                                    <UBadge
-                                        icon="i-lucide-star"
-                                        color="warning"
-                                        variant="outline"
-                                        class="rounded-full"
-                                    >
-                                        {{ item.score }}
-                                    </UBadge>
-                                </div>
                             </div>
-            
                         </div>
                     </div>
                     <div class="flex justify-center w-full mt-4">

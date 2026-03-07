@@ -32,14 +32,9 @@ const route = useRoute()
 
 const items = computed<NavigationMenuItem[]>(() => [
     {
-        label: 'Home',
+        label: 'Todolist',
         to: '/',
         active: route.path === '/',
-    },
-    {
-        label: 'Todolist',
-        to: '/todolist',
-        active: route.path.startsWith('/todolist'),
     },
     {
         label: 'Anime News',

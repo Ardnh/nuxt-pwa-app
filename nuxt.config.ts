@@ -13,16 +13,18 @@ export default defineNuxtConfig({
     css: ['~/assets/css/main.css'],
     nitro: {
         preset: 'cloudflare-pages',
-        cloudflarePagesRoutes: {}, 
+        prerender: {
+            autoSubfolderIndex: false
+        }
     },
     routeRules: {
         '/**': { prerender: false }
     },
-    $env: {
-        NITRO_CLOUDFLARE_WORKER_NAME: 'nuxt-pwa-app'
-    },
     pwa: {
         registerType: 'autoUpdate',
+        srcDir: './',
+        filename: 'sw.ts',
+        strategies: 'injectManifest',
         manifest: {
             name: 'My Nuxt App',
             short_name: 'NuxtApp',
@@ -37,11 +39,13 @@ export default defineNuxtConfig({
                     src: 'icons/web-app-manifest-192x192.png',
                     sizes: '192x192',
                     type: 'image/png',
+                    purpose: 'any',
                 },
                 {
                     src: 'icons/web-app-manifest-512x512.png',
                     sizes: '512x512',
                     type: 'image/png',
+                    purpose: 'any',
                 },
                 {
                     src: 'icons/web-app-manifest-512x512.png',
@@ -51,13 +55,13 @@ export default defineNuxtConfig({
                 },
             ],
         },
-        workbox: {
-            navigateFallback: '/',
-            globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
-        },
         devOptions: {
             enabled: true,        // aktifkan SW saat development
             type: 'module',
+            suppressWarnings: true,
+        },
+        injectManifest: {
+            globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
         },
     }
 })
